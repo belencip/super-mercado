@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: pedidos-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/bd_pedidos
+    username: root
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  instance:
+    instance-id: ${spring.application.name}:${random.value}
+    prefer-ip-address: true

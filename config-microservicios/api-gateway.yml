@@ -1,0 +1,80 @@
+server:
+  port: 9090
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: clientes
+              uri: lb://clientes-service
+              predicates:
+                - Path=/api/clientes/**, /v3/api-docs/clientes
+              filters:
+                - RewritePath=/v3/api-docs/clientes, /v3/api-docs
+            - id: proveedores
+              uri: lb://proveedores-service
+              predicates:
+                - Path=/api/proveedores/**, /v3/api-docs/proveedores
+              filters:
+                - RewritePath=/v3/api-docs/proveedores, /v3/api-docs
+
+            - id: productos
+              uri: lb://productos-service
+              predicates:
+                - Path=/api/productos/**, /v3/api-docs/productos
+              filters:
+                - RewritePath=/v3/api-docs/productos, /v3/api-docs
+
+            - id: inventario
+              uri: lb://inventario-service
+              predicates:
+                - Path=/api/inventario/**, /v3/api-docs/inventario
+              filters:
+                - RewritePath=/v3/api-docs/inventario, /v3/api-docs
+
+            - id: carrito
+              uri: lb://carrito-service
+              predicates:
+                - Path=/api/carrito/**, /v3/api-docs/carrito
+              filters:
+                - RewritePath=/v3/api-docs/carrito, /v3/api-docs
+
+            - id: pedidos
+              uri: lb://pedidos-service
+              predicates:
+                - Path=/api/pedidos/**, /v3/api-docs/pedidos
+              filters:
+                - RewritePath=/v3/api-docs/pedidos, /v3/api-docs
+
+            - id: envios
+              uri: lb://envios-service
+              predicates:
+                - Path=/api/envios/**, /v3/api-docs/envios
+              filters:
+                - RewritePath=/v3/api-docs/envios, /v3/api-docs
+
+            - id: notificaciones
+              uri: lb://notificaciones-service
+              predicates:
+                - Path=/api/notificaciones/**, /v3/api-docs/notificaciones
+              filters:
+                  - RewritePath=/v3/api-docs/notificaciones, /v3/api-docs
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://localhost:8761/eureka
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: clientes
+        url: /v3/api-docs/clientes
+      - name: notificaciones
+        url: /v3/api-docs/notificaciones
+      - name: inventario
+        url: /v3/api-docs/inventario
+      - name: envios
+        url: /v3/api-docs/envios
